@@ -31,3 +31,4 @@ function showAlert(containerId, message, type = "info") {
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
   </div>`;
 }
+

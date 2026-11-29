@@ -43,3 +43,4 @@ INSERT INTO audit_logs (user_id, action, target_type, target_id, ip_address, det
 (2, 'FILE_UPLOADED', 'lab_file',       '1',             '127.0.0.1', 'Uploaded ECG lab summary patient1_ecg_report.txt to record #1.'),
 (3, 'RECORD_CREATED','medical_record', '2',             '127.0.0.1', 'Issued medical record #2 for appointment #4 (patient_2).'),
 (3, 'FILE_UPLOADED', 'lab_file',       '2',             '127.0.0.1', 'Uploaded CBC panel patient2_cbc_panel.txt to record #2.');
+

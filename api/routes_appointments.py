@@ -129,3 +129,4 @@ def update_appointment_status(appt_id):
         f"Appointment #{appt_id} moved from {appt['status']} to {new_status}",
     )
     return jsonify({"message": "Status updated", "appointment": updated}), 200
+

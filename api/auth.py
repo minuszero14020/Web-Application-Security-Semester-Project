@@ -157,3 +157,4 @@ def logout():
     resp = make_response(jsonify({"message": "Logged out (client cookie cleared)"}), 200)
     resp.delete_cookie("auth_token", path="/")
     return resp
+

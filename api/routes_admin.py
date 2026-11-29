@@ -55,3 +55,4 @@ def list_audit_logs():
         conn.close()
 
     return jsonify({"audit_logs": logs}), 200
+

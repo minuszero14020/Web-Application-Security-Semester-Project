@@ -144,3 +144,4 @@ The Phase 1 skeleton runs as a three-tier containerized web application defined 
 3. **Stage 3 — Cross-Patient Data Extraction & Privilege Escalation (`#3`, `#4`, `#5`, `#6`, `#11`):** Using the stolen or self-escalated (`PUT /api/users/me` `{"role":"admin"}`) session, the attacker bypasses ownership checks to read `medical_records` (including `internal_notes`), pull arbitrary server files via `GET /api/files/1?path=...`, and dump all clinic accounts and `audit_logs`.
 
 *(All exploitation PoC scripts and verified evidence screenshots will be added in **Phase 2**, and complete code-level mitigations will be applied on the `hardened` branch in **Phase 3**.)*
+

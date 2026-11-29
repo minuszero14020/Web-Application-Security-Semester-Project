@@ -172,3 +172,4 @@ def download_lab_file(file_id):
         return jsonify({"error": f"File missing on disk: {target_path}"}), 404
 
     return send_file(target_path, as_attachment=False)
+

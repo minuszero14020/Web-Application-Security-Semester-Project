@@ -6,3 +6,4 @@ COPY dashboard.html /usr/share/nginx/html/dashboard.html
 COPY app.js /usr/share/nginx/html/app.js
 
 EXPOSE 80
+

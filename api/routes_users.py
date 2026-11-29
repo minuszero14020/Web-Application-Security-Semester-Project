@@ -104,3 +104,4 @@ def search_doctors():
         conn.close()
 
     return jsonify({"doctors": doctors}), 200
+
