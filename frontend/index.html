@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinic Portal — Sign In | CY-351</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #f0f6ff 0%, #e4eefc 100%);
+      min-height: 100vh;
+    }
+    .brand-bar {
+      background: #0d2b4e;
+      color: #ffffff;
+    }
+    .card {
+      border: 0;
+      border-radius: 0.75rem;
+      box-shadow: 0 10px 28px rgba(13, 43, 78, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar brand-bar py-3 mb-4">
+    <div class="container">
+      <span class="navbar-brand mb-0 h4 text-white">Clinic Appointment &amp; Lab Records Portal</span>
+      <span class="badge bg-warning text-dark">Phase 1 Baseline (:3000 → :5000)</span>
+    </div>
+  </nav>
+
+  <div class="container pb-5">
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-5">
+        <div class="card p-4">
+          <ul class="nav nav-pills nav-fill mb-3" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#loginPane" type="button">Sign In</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#registerPane" type="button">Register Patient</button>
+            </li>
+          </ul>
+
+          <div id="authAlert"></div>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="loginPane">
+              <form id="loginForm">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Username or Email</label>
+                  <input type="text" class="form-control" id="loginUser" placeholder="patient_1 or patient1@clinic.local" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Password</label>
+                  <input type="password" class="form-control" id="loginPass" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login with Cookie Session</button>
+              </form>
+            </div>
+
+            <div class="tab-pane fade" id="registerPane">
+              <form id="registerForm">
+                <div class="mb-2">
+                  <label class="form-label fw-semibold">Full Name</label>
+                  <input type="text" class="form-control" id="regName" placeholder="Hina Tariq" required />
+                </div>
+                <div class="mb-2">
+                  <label class="form-label fw-semibold">Username</label>
+                  <input type="text" class="form-control" id="regUser" placeholder="patient_3" required />
+                </div>
+                <div class="mb-2">
+                  <label class="form-label fw-semibold">Email</label>
+                  <input type="email" class="form-control" id="regEmail" placeholder="patient3@clinic.local" required />
+                </div>
+                <div class="mb-2">
+                  <label class="form-label fw-semibold">Phone</label>
+                  <input type="text" class="form-control" id="regPhone" placeholder="+92-300-5550299" />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Password</label>
+                  <input type="password" class="form-control" id="regPass" required />
+                </div>
+                <button type="submit" class="btn btn-success w-100">Create Patient Account</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card p-4">
+          <h5 class="fw-bold mb-2">Seeded Clinic Accounts</h5>
+          <p class="text-muted small mb-3">Click any account below to autofill the sign-in form and test role views across origin <code>:3000</code> → <code>:5000</code>.</p>
+          <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Role</th>
+                  <th>Username</th>
+                  <th>Password</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge bg-danger">Admin</span></td>
+                  <td><code>admin</code></td>
+                  <td><code>Admin@123</code></td>
+                  <td><button class="btn btn-outline-secondary btn-sm fill-btn" data-u="admin" data-p="Admin@123">Fill</button></td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-info text-dark">Doctor A</span></td>
+                  <td><code>doctor_a</code></td>
+                  <td><code>DoctorA@123</code></td>
+                  <td><button class="btn btn-outline-secondary btn-sm fill-btn" data-u="doctor_a" data-p="DoctorA@123">Fill</button></td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-info text-dark">Doctor B</span></td>
+                  <td><code>doctor_b</code></td>
+                  <td><code>DoctorB@123</code></td>
+                  <td><button class="btn btn-outline-secondary btn-sm fill-btn" data-u="doctor_b" data-p="DoctorB@123">Fill</button></td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-primary">Patient 1</span></td>
+                  <td><code>patient_1</code></td>
+                  <td><code>Patient1@123</code></td>
+                  <td><button class="btn btn-outline-secondary btn-sm fill-btn" data-u="patient_1" data-p="Patient1@123">Fill</button></td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-primary">Patient 2</span></td>
+                  <td><code>patient_2</code></td>
+                  <td><code>Patient2@123</code></td>
+                  <td><button class="btn btn-outline-secondary btn-sm fill-btn" data-u="patient_2" data-p="Patient2@123">Fill</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.querySelectorAll(".fill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("loginUser").value = btn.dataset.u;
+        document.getElementById("loginPass").value = btn.dataset.p;
+      });
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await apiFetch("/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            username: document.getElementById("loginUser").value.trim(),
+            password: document.getElementById("loginPass").value,
+          }),
+        });
+        window.location.href = "dashboard.html";
+      } catch (err) {
+        showAlert("authAlert", err.message, "danger");
+      }
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const res = await apiFetch("/auth/register", {
+          method: "POST",
+          body: JSON.stringify({
+            full_name: document.getElementById("regName").value.trim(),
+            username: document.getElementById("regUser").value.trim(),
+            email: document.getElementById("regEmail").value.trim(),
+            phone: document.getElementById("regPhone").value.trim(),
+            password: document.getElementById("regPass").value,
+          }),
+        });
+        showAlert("authAlert", `Registered ${res.user.username}. You can now sign in.`, "success");
+      } catch (err) {
+        showAlert("authAlert", err.message, "danger");
+      }
+    });
+  </script>
+</body>
+</html>
