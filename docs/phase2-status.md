@@ -1,6 +1,6 @@
 # Phase 2 verification status
 
-This page records work performed against the team's local Docker Compose instance. All accounts and records are seeded synthetic data. Verification is in progress; findings without captured reproducible evidence are not marked complete.
+This page records completed checks against the team's local Docker Compose instance. All accounts and records are seeded synthetic data. The findings log links each finding to runnable API probes or local browser steps and captured evidence.
 
 ## Environment
 
@@ -11,7 +11,7 @@ This page records work performed against the team's local Docker Compose instanc
 
 ## Smoke run performed
 
-The reusable `scripts/smoke-test.ps1` run passed all 15 Phase 1 routes, covering registration, login/logout, profile GET/PUT, doctor search, appointment GET/POST/PATCH, record POST/GET, lab file POST/GET, and both admin GET routes. Full output is `docs/evidence/ENV-00/full-smoke.txt`.
+The reusable `scripts/smoke-test.ps1` run passed all 15 Phase 1 routes, covering registration, login/logout, profile GET/PUT, doctor search, appointment GET/POST/PATCH, record POST/GET, lab file POST/GET, and both admin GET routes. The original run is `docs/evidence/ENV-00/full-smoke.txt`; final rerun output is `docs/evidence/ENV-00/final-smoke.txt`.
 
 ## Vulnerability probes performed
 
@@ -26,10 +26,13 @@ The reusable `scripts/smoke-test.ps1` run passed all 15 Phase 1 routes, covering
 - Rate limiting: 12 invalid login attempts all returned 401; none returned 429. Doctor B changed a doctor A appointment, and patient 2 moved an appointment directly to `RECORD_ISSUED`; see `docs/evidence/ENV-00/remaining-api-pocs.txt`.
 - Chain: stored XSS executed in doctor dashboard, local catcher received the non-HttpOnly JWT, and the captured doctor token read cross-patient record data, traversed to config, and accessed admin endpoints. Evidence is in `docs/evidence/CHAIN-00/`.
 
-## Remaining evidence and deliverables
+## Specification note
 
-- Optional strengthening: add an offline JWT-forgery PoC to separate weak-key impact from the verified readable-cookie and logout-replay behavior.
-- Final review of finding steps and evidence links, then commit/push the Phase 2 work and tag `v1.0-vulnerable`.
+Phase 1 suggests `?path=../../api/config.py` for traversal. In the running container, the upload directory is `/app/uploads` and the config file is `/app/config.py`, so the working relative path is `../config.py`; this was used in the captured proof.
+
+## Publication status
+
+A first Phase 2 commit is already on `vulnerable`; this final evidence/report update is being prepared for publication. The `v1.0-vulnerable` tag will be advanced to the final Phase 2 commit after this update is committed.
 
 ## Phase 3 handoff
 

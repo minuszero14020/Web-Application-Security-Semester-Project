@@ -27,6 +27,6 @@ Patient 1 stored an image error-handler payload in appointment symptoms. Doctor 
 
 ## Conclusion and Phase 3 handoff
 
-The vulnerable baseline builds and runs, the 15-route smoke script passes, and all 12 scoped behaviors have been reproduced or code-verified locally, including JWT forgery, the XSS-to-token chain, and separate-origin CSRF/CORS proofs. Phase 3 must fix all 12 findings on `hardened`: key strength/revocation/cookie flags; rate limits; BOLA and doctor assignment; admin role gates; field minimization; SQL parameter binding; safe symptom rendering; CSRF tokens; CORS allowlist; safe upload and path containment; valid workflow transitions.
+The vulnerable baseline builds and runs, the 15-route smoke script passes, and all 12 scoped behaviors have runnable API probes or browser reproduction steps with local evidence, including JWT forgery, the XSS-to-token chain, and separate-origin CSRF/CORS proofs. One Phase 1 path example needed adjustment: the working path from `/app/uploads` to `/app/config.py` is `../config.py` (rather than `../../api/config.py`). Phase 3 must fix all 12 findings on `hardened`: key strength/revocation/cookie flags; rate limits; BOLA and doctor assignment; admin role gates; field minimization; SQL parameter binding; safe symptom rendering; CSRF tokens; CORS allowlist; safe upload and path containment; valid workflow transitions.
 
 AI assistance must be disclosed in the final coursework report as required by the Phase 0 originality and ethics declaration.

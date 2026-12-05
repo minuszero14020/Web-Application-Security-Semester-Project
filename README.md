@@ -80,4 +80,7 @@ This application is strictly for educational security assessment inside an isola
 - Phase 2 report: [`docs/phase2-report.md`](docs/phase2-report.md)
 - Verification status: [`docs/phase2-status.md`](docs/phase2-status.md)
 - Happy-path smoke script: `pwsh -File scripts/smoke-test.ps1` (requires the local Compose stack)
+- Vulnerability API probes: `pwsh -File scripts/poc-api.ps1` (uses seeded synthetic accounts)
+- XSS chain Stage 3: `pwsh -File scripts/poc-chain.ps1` after the local catcher receives a token. The raw token is written only to the gitignored `cookie-capture.local.txt`; the tracked capture is redacted.
+- Browser proofs: start `python docs/evidence/CHAIN-00/local_catcher.py`, sign in to the local frontend, then open `http://localhost:8000/csrf` or `/cors`; the XSS payload is created by the API PoC and fires when appointments are refreshed.
 - Captured terminal and browser evidence: [`docs/evidence/`](docs/evidence/)

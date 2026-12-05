@@ -17,3 +17,5 @@ mysql_data/
 Thumbs.db
 .vscode/
 .idea/
+# Local-only session token generated when replaying the XSS chain.
+docs/evidence/CHAIN-00/cookie-capture.local.txt

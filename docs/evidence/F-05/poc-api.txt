@@ -1,0 +1,86 @@
+**********************
+PowerShell transcript start
+Start time: 20261205072057
+Username: DESKTOP-QQIL4F9\23125
+RunAs User: DESKTOP-QQIL4F9\23125
+Configuration Name: 
+Machine: DESKTOP-QQIL4F9 (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Users\23125\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+Start-Transcript -Path docs/evidence/ENV-00/poc-api.txt -Force; .\scripts\poc-api.ps1; Stop-Transcript
+Process ID: 16708
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.19045
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is docs/evidence/ENV-00/poc-api.txt
+[F-01] forged HS256 token accepted as admin
+[F-01] token still valid after logout: patient_1
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "error": "Invalid credentials"
+}"
+>> TerminatingError(Invoke-RestMethod): "
+{
+  "error": "Invalid credentials"
+}"
+>> TerminatingError(Invoke-RestMethod): "
+{
+  "error": "Invalid credentials"
+}"
+>> TerminatingError(Invoke-RestMethod): "
+{
+  "error": "Invalid credentials"
+}"
+>> TerminatingError(Invoke-RestMethod): "
+{
+  "error": "Invalid credentials"
+}"
+>> TerminatingError(Invoke-RestMethod): "
+{
+  "error": "Invalid credentials"
+}"
+>> TerminatingError(Invoke-RestMethod): "
+{
+  "error": "Invalid credentials"
+}"
+>> TerminatingError(Invoke-RestMethod): "
+{
+  "error": "Invalid credentials"
+}"
+>> TerminatingError(Invoke-RestMethod): "
+{
+  "error": "Invalid credentials"
+}"
+>> TerminatingError(Invoke-RestMethod): "
+{
+  "error": "Invalid credentials"
+}"
+>> TerminatingError(Invoke-RestMethod): "
+{
+  "error": "Invalid credentials"
+}"
+>> TerminatingError(Invoke-RestMethod): "
+{
+  "error": "Invalid credentials"
+}"
+[F-02] 12 failed logins: 401,401,401,401,401,401,401,401,401,401,401,401; HTTP 429 observed: False
+[F-03] patient_2 read record for patient_id=4, file HTTP 200
+[F-04] doctor_b changed doctor_a appointment 12
+[F-12] patient_2 set appointment 12 directly to RECORD_ISSUED
+[F-05] patient_2 read admin users=8, audit rows=92
+[F-06] mass assignment changed patient_2 role to admin; profile includes password_hash=True
+[F-07] raw API UNION returned 8 rows; hash exposed=True
+[F-08] stored XSS payload in appointment 13; use the browser and local catcher for execution evidence
+[F-09/F-10] Sign in to localhost:3000 as doctor_a, then open http://localhost:8000/csrf and /cors; both pages show their HTTP result.
+[F-11] uploaded .html HTTP 201; traversal HTTP 200; secret exposed=True
+Browser chain screenshots and local catcher captures are stored under docs/evidence/CHAIN-00.
+**********************
+PowerShell transcript end
+End time: 20261205072105
+**********************
