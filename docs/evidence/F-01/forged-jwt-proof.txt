@@ -1,0 +1,1 @@
+With JWT_SECRET=clinic_dev_key, a locally generated HS256 token for user_id=1 username=admin role=admin was accepted by GET /api/users/me; response identity was admin, HTTP 200. Token bytes omitted.

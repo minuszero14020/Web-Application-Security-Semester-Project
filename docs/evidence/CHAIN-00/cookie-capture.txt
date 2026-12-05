@@ -1,0 +1,1 @@
+Local catcher received auth_token for doctor_a (user_id=2, role=doctor); token value redacted from committed evidence.

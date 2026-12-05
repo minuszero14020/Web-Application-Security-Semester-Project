@@ -1,0 +1,5 @@
+Local Docker Compose verification, 2026-12-05.
+docker compose up --build -d: succeeded.
+clinic_db: Up, healthy; clinic_api: Up; clinic_frontend: Up.
+GET http://localhost:5000/api/health: HTTP 200, status=ok, phase=phase-1-vulnerable.
+GET http://localhost:3000/: HTTP 200.

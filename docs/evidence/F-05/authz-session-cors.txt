@@ -1,0 +1,5 @@
+API authorization/session/CORS verification
+BOLA: patient_2 GET /api/records/1 => HTTP 200; patient_id=4; internal_notes present.
+BFLA: patient_2 GET /api/admin/users => HTTP 200; 7 rows; password_hash present.
+CORS: Origin http://localhost:8000 reflected; Access-Control-Allow-Credentials=true.
+Session replay: smoke user token remained valid after POST /api/auth/logout; GET /api/users/me => HTTP 200.

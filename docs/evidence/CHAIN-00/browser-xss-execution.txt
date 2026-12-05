@@ -1,0 +1,1 @@
+Doctor dashboard rendered patient-submitted image payload from appointment 9; browser accessibility state exposed JavaScript alert dialog, confirming handler execution. After dismissal, local catcher recorded auth_token request with HTTP 204. Token content redacted in cookie-capture.txt. Screenshot: doctor-dashboard-xss.jpg.

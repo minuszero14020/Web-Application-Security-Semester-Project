@@ -1,0 +1,1 @@
+Attacker origin http://localhost:8000 fetched /api/users/me with credentials:include; CORS reflection let JavaScript read HTTP 200 response for doctor_a.

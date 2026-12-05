@@ -1,0 +1,1 @@
+Separate-origin browser page at http://localhost:8000/csrf performed cookie-authenticated PUT /api/users/me. Observed HTTP 200 and phone=csrf-proof; evidence screenshot is csrf-cross-origin.jpg.

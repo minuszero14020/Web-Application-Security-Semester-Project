@@ -1,0 +1,4 @@
+API vulnerability verification
+Rate limit: 12 invalid login attempts; statuses 401 x12; no 429.
+Assignment: doctor_b changed doctor_a appointment 10; HTTP 200.
+Workflow: patient_2 moved appointment 3 directly to RECORD_ISSUED; HTTP 200.
