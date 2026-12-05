@@ -17,7 +17,7 @@ The target is the team's custom clinic portal running locally through Docker Com
 | F-07 | SQL injection in doctor search | Critical | Verified; raw API UNION returned seeded password hashes |
 | F-08 | Stored XSS through appointment symptoms | Critical | Browser execution and local token handoff verified |
 | F-09 | CSRF on cookie-authenticated profile updates | High | Verified: separate-origin page changed profile using cookie |
-| F-10 | Credentialed CORS reflects arbitrary origins | High | Verified: separate-origin page read authenticated profile |
+| F-10 | Credentialed CORS reflects arbitrary origins | High | Verified: separate-origin page read profile and record `internal_notes` |
 | F-11 | Unrestricted upload and path traversal | Critical | Upload/download/traversal verified |
 | F-12 | No workflow state-machine enforcement | High | Verified: patient directly set RECORD_ISSUED |
 

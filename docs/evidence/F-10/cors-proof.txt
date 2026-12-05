@@ -1,1 +1,5 @@
-Attacker origin http://localhost:8000 fetched /api/users/me with credentials:include; CORS reflection let JavaScript read HTTP 200 response for doctor_a.
+Origin: http://localhost:8000
+Browser fetch mode: credentialed requests (`credentials: include`)
+GET /api/users/me -> HTTP 200; authenticated username=doctor_a; role=doctor.
+GET /api/records/1 -> HTTP 200; patient_id=4; medical_records.internal_notes returned to the separate origin.
+The screenshot captures both response lines in the local browser. All records are seeded synthetic coursework data.

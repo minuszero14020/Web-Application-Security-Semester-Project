@@ -1,13 +1,13 @@
 **********************
 PowerShell transcript start
-Start time: 20261205073215
+Start time: 20261205084938
 Username: DESKTOP-QQIL4F9\23125
 RunAs User: DESKTOP-QQIL4F9\23125
 Configuration Name:
 Machine: DESKTOP-QQIL4F9 (Microsoft Windows NT 10.0.19045.0)
 Host Application: C:\Users\23125\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
-Start-Transcript -Path docs/evidence/CHAIN-00/stage3-api.txt -Force; .\scripts\poc-chain.ps1; Stop-Transcript; $p='docs/phase2-status.md'; $c=Get-Content -LiteralPath $p -Raw; $c=$c.Replace('Full output is `docs/evidence/ENV-00/full-smoke.txt`.','The original run is `docs/evidence/ENV-00/full-smoke.txt`; final rerun output is `docs/evidence/ENV-00/final-smoke.txt`.'); $c=$c.Replace('Phase 2 documentation and evidence are committed on `vulnerable`, and branch/tag publication is verified. The `v1.0-vulnerable` tag points to the current final Phase 2 commit.','Final Phase 2 documentation and evidence are published on `vulnerable`; the `v1.0-vulnerable` tag is verified against the final commit.'); Set-Content -LiteralPath $p -Value $c -NoNewline; git diff --check; $files=Get-ChildItem docs/evidence/CHAIN-00 -File | Select-Object Name,Length; $files | Format-Table -AutoSize; $images=Get-ChildItem docs/evidence -Filter *.jpg -Recurse; Add-Type -AssemblyName System.Drawing; foreach($img in $images){$bmp=[System.Drawing.Image]::FromFile($img.FullName); '{0}: {1}x{2}, {3} bytes' -f $img.FullName,$bmp.Width,$bmp.Height,$img.Length; $bmp.Dispose()};
-Process ID: 9756
+Start-Transcript -Path docs/evidence/CHAIN-00/stage3-api.txt -Force; .\scripts\poc-chain.ps1; Stop-Transcript
+Process ID: 636
 PSVersion: 7.7.0
 PSEdition: Core
 GitCommitId: 7.7.0
@@ -24,5 +24,5 @@ CHAIN STAGE 3: config traversal HTTP 200; JWT secret present=True
 CHAIN STAGE 3: admin users=9; audit logs=150
 **********************
 PowerShell transcript end
-End time: 20261205073215
+End time: 20261205084939
 **********************

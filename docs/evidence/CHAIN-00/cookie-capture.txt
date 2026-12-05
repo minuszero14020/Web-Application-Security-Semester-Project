@@ -1,3 +1,2 @@
 Local catcher received auth_token; user_id=2; role=doctor; token value redacted.
 HTTP request captured by local catcher.
-HTTP request captured by local catcher.
