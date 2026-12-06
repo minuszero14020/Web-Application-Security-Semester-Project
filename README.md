@@ -1,3 +1,5 @@
+> Phase 2 demonstration commands assume you are in the repository root and target only the local Docker Compose stack.
+
 # Clinic Appointment & Lab Records Portal
 
 **Course:** CY-351 – Web Application Security (Fall 2026)  
