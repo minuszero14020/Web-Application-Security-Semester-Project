@@ -79,6 +79,7 @@ This application is strictly for educational security assessment inside an isola
 - Findings log: [`docs/findings-log.md`](docs/findings-log.md)
 - Phase 2 report: [`docs/phase2-report.md`](docs/phase2-report.md)
 - Phase 2 final report PDF: [`docs/phase2-report.pdf`](docs/phase2-report.pdf)
+- Local demo walkthrough: [`docs/phase2-demo-runbook.md`](docs/phase2-demo-runbook.md)
 - Verification status: [`docs/phase2-status.md`](docs/phase2-status.md)
 - Happy-path smoke script: `pwsh -File scripts/smoke-test.ps1` (requires the local Compose stack)
 - Vulnerability API probes: `pwsh -File scripts/poc-api.ps1` (uses seeded synthetic accounts)
