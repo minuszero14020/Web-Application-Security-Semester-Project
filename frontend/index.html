@@ -25,7 +25,7 @@
   <nav class="navbar brand-bar py-3 mb-4">
     <div class="container">
       <span class="navbar-brand mb-0 h4 text-white">Clinic Appointment &amp; Lab Records Portal</span>
-      <span class="badge bg-warning text-dark">Phase 1 Baseline (:3000 → :5000)</span>
+      <span class="badge bg-warning text-dark">Clinic Portal</span>
     </div>
   </nav>
 
@@ -49,7 +49,7 @@
               <form id="loginForm">
                 <div class="mb-3">
                   <label class="form-label fw-semibold">Username or Email</label>
-                  <input type="text" class="form-control" id="loginUser" placeholder="patient_1 or patient1@clinic.local" required />
+                  <input type="text" class="form-control" id="loginUser" placeholder="Username or email" required />
                 </div>
                 <div class="mb-3">
                   <label class="form-label fw-semibold">Password</label>
@@ -88,69 +88,12 @@
         </div>
       </div>
 
-      <div class="col-lg-5">
-        <div class="card p-4">
-          <h5 class="fw-bold mb-2">Seeded Clinic Accounts</h5>
-          <p class="text-muted small mb-3">Click any account below to autofill the sign-in form and test role views across origin <code>:3000</code> → <code>:5000</code>.</p>
-          <div class="table-responsive">
-            <table class="table table-sm table-hover align-middle mb-0">
-              <thead class="table-light">
-                <tr>
-                  <th>Role</th>
-                  <th>Username</th>
-                  <th>Password</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="badge bg-danger">Admin</span></td>
-                  <td><code>admin</code></td>
-                  <td><code>Admin@123</code></td>
-                  <td><button class="btn btn-outline-secondary btn-sm fill-btn" data-u="admin" data-p="Admin@123">Fill</button></td>
-                </tr>
-                <tr>
-                  <td><span class="badge bg-info text-dark">Doctor A</span></td>
-                  <td><code>doctor_a</code></td>
-                  <td><code>DoctorA@123</code></td>
-                  <td><button class="btn btn-outline-secondary btn-sm fill-btn" data-u="doctor_a" data-p="DoctorA@123">Fill</button></td>
-                </tr>
-                <tr>
-                  <td><span class="badge bg-info text-dark">Doctor B</span></td>
-                  <td><code>doctor_b</code></td>
-                  <td><code>DoctorB@123</code></td>
-                  <td><button class="btn btn-outline-secondary btn-sm fill-btn" data-u="doctor_b" data-p="DoctorB@123">Fill</button></td>
-                </tr>
-                <tr>
-                  <td><span class="badge bg-primary">Patient 1</span></td>
-                  <td><code>patient_1</code></td>
-                  <td><code>Patient1@123</code></td>
-                  <td><button class="btn btn-outline-secondary btn-sm fill-btn" data-u="patient_1" data-p="Patient1@123">Fill</button></td>
-                </tr>
-                <tr>
-                  <td><span class="badge bg-primary">Patient 2</span></td>
-                  <td><code>patient_2</code></td>
-                  <td><code>Patient2@123</code></td>
-                  <td><button class="btn btn-outline-secondary btn-sm fill-btn" data-u="patient_2" data-p="Patient2@123">Fill</button></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="app.js"></script>
   <script>
-    document.querySelectorAll(".fill-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.getElementById("loginUser").value = btn.dataset.u;
-        document.getElementById("loginPass").value = btn.dataset.p;
-      });
-    });
-
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       try {

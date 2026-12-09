@@ -46,6 +46,10 @@ $alogin = PostJson "$base/auth/login" @{username='admin';password='Admin@123'} $
 Assert ($alogin.message -eq 'Login successful') 'POST /auth/login admin'
 $users = Invoke-RestMethod "$base/admin/users" -WebSession $admin
 Assert ($users.users.Count -gt 0) 'GET /admin/users'
+$roleChanged = Invoke-RestMethod "$base/admin/users/$($reg.user.id)/role" -Method Patch -ContentType 'application/json' -Body '{"role":"doctor"}' -WebSession $admin
+Assert ($roleChanged.user.role -eq 'doctor') 'PATCH /admin/users/{id}/role'
+$roleRestored = Invoke-RestMethod "$base/admin/users/$($reg.user.id)/role" -Method Patch -ContentType 'application/json' -Body '{"role":"patient"}' -WebSession $admin
+Assert ($roleRestored.user.role -eq 'patient') 'PATCH /admin/users/{id}/role restore'
 $logs = Invoke-RestMethod "$base/admin/audit-logs" -WebSession $admin
 Assert ($null -ne $logs.audit_logs) 'GET /admin/audit-logs'
 $logout = Invoke-RestMethod "$base/auth/logout" -Method Post -WebSession $patient

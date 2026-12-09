@@ -9,6 +9,7 @@
     body { background: #f4f7fb; }
     .brand-bar { background: #0d2b4e; color: #fff; }
     .card { border: 0; border-radius: 0.75rem; box-shadow: 0 6px 20px rgba(13, 43, 78, 0.06); }
+    [hidden] { display: none !important; }
     pre.json-box { background: #101926; color: #d5e6ff; padding: 0.85rem; border-radius: 0.5rem; font-size: 0.82rem; max-height: 280px; overflow: auto; }
   </style>
 </head>
@@ -30,7 +31,7 @@
       <!-- Profile & Doctor Search -->
       <div class="col-lg-5">
         <div class="card p-3 mb-4">
-          <h6 class="fw-bold mb-2">My Profile (<code>/api/users/me</code>)</h6>
+          <h6 class="fw-bold mb-2">My Profile</h6>
           <form id="profileForm">
             <div class="mb-2">
               <label class="form-label small mb-1">Full Name</label>
@@ -41,7 +42,7 @@
               <input type="text" class="form-control form-control-sm" id="profPhone" />
             </div>
             <div class="mb-2">
-              <label class="form-label small mb-1">Role (Read-Only Display)</label>
+              <label class="form-label small mb-1">Role</label>
               <input type="text" class="form-control form-control-sm" id="profRole" readonly />
             </div>
             <button type="submit" class="btn btn-primary btn-sm">Update Profile</button>
@@ -49,20 +50,22 @@
         </div>
 
         <div class="card p-3 mb-4">
-          <h6 class="fw-bold mb-2">Find a Doctor (<code>/api/doctors?q=</code>)</h6>
+          <h6 class="fw-bold mb-2">Find a Doctor</h6>
           <div class="input-group input-group-sm mb-2">
-            <input type="text" class="form-control" id="docSearchInput" placeholder="Search name or specialty (e.g. Cardiology)" />
+            <input type="text" class="form-control" id="docSearchInput" placeholder="Search name or specialty" />
             <button class="btn btn-outline-primary" id="docSearchBtn" type="button">Search</button>
           </div>
           <ul id="doctorsList" class="list-group list-group-flush small"></ul>
         </div>
 
-        <div class="card p-3">
-          <h6 class="fw-bold mb-2">Request Appointment (Patient)</h6>
+        <div class="card p-3" id="patientAppointmentPanel" hidden>
+          <h6 class="fw-bold mb-2">Request Appointment</h6>
           <form id="apptForm">
             <div class="mb-2">
-              <label class="form-label small mb-1">Doctor ID</label>
-              <input type="number" class="form-control form-control-sm" id="apptDoctorId" value="2" required />
+              <label class="form-label small mb-1" for="apptDoctorId">Doctor</label>
+              <select class="form-select form-select-sm" id="apptDoctorId" required>
+                <option value="" disabled selected>Choose a doctor</option>
+              </select>
             </div>
             <div class="mb-2">
               <label class="form-label small mb-1">Appointment Date/Time</label>
@@ -79,7 +82,7 @@
 
       <!-- Appointments, Records, and Admin Views -->
       <div class="col-lg-7">
-        <div class="card p-3 mb-4">
+        <div class="card p-3 mb-4" id="clinicAppointmentsPanel" hidden>
           <div class="d-flex justify-content-between align-items-center mb-2">
             <h6 class="fw-bold mb-0">Clinic Appointments</h6>
             <button id="refreshApptsBtn" class="btn btn-outline-secondary btn-sm">Refresh</button>
@@ -111,11 +114,11 @@
               <button class="btn btn-outline-primary btn-sm w-100" id="viewRecordBtn" type="button">Inspect Record</button>
             </div>
           </div>
-          <pre id="recordOutput" class="json-box mb-2">Click "Inspect Record" to load a medical record...</pre>
+          <div id="recordOutput" class="border rounded p-3 mb-2 small text-muted">Select a record to view its details.</div>
           <div id="recordFilesLinks" class="small mb-3"></div>
 
           <form id="createRecordForm" class="border-top pt-3 mb-3">
-            <div class="fw-semibold small mb-2">Issue Medical Record (Doctor / Clinic Workflow)</div>
+            <div class="fw-semibold small mb-2">Issue Medical Record</div>
             <div class="row g-2">
               <div class="col-sm-3">
                 <input type="number" class="form-control form-control-sm" id="recApptId" placeholder="Appt ID" required />
@@ -127,7 +130,7 @@
                 <input type="text" class="form-control form-control-sm" id="recPresc" placeholder="Prescription" required />
               </div>
               <div class="col-sm-9">
-                <input type="text" class="form-control form-control-sm" id="recNotes" placeholder="Internal clinic notes (optional)" />
+                <input type="text" class="form-control form-control-sm" id="recNotes" placeholder="Internal clinic notes" />
               </div>
               <div class="col-sm-3">
                 <button type="submit" class="btn btn-primary btn-sm w-100">Issue Record</button>
@@ -151,7 +154,7 @@
           </form>
         </div>
 
-        <div class="card p-3" id="adminPanel">
+        <div class="card p-3" id="adminPanel" hidden>
           <div class="d-flex justify-content-between align-items-center mb-2">
             <h6 class="fw-bold mb-0">Admin Directory &amp; Audit Logs</h6>
             <div class="d-flex gap-2">
@@ -159,7 +162,25 @@
               <button class="btn btn-outline-dark btn-sm" id="loadAuditLogsBtn" type="button">Load Audit Logs</button>
             </div>
           </div>
-          <pre id="adminOutput" class="json-box mb-0">Admin endpoints ready (/api/admin/users, /api/admin/audit-logs).</pre>
+          <div class="border-top pt-3 mb-3">
+            <label for="adminRoleUser" class="form-label small fw-semibold">Change User Role</label>
+            <div class="row g-2">
+              <div class="col-sm-6">
+                <select class="form-select form-select-sm" id="adminRoleUser" aria-label="Select user"></select>
+              </div>
+              <div class="col-sm-4">
+                <select class="form-select form-select-sm" id="adminRoleValue" aria-label="Select role">
+                  <option value="patient">Patient</option>
+                  <option value="doctor">Doctor</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </div>
+              <div class="col-sm-2">
+                <button class="btn btn-primary btn-sm w-100" id="changeRoleBtn" type="button">Save</button>
+              </div>
+            </div>
+          </div>
+          <div id="adminOutput" class="border rounded p-3 small">Select an action to view clinic data.</div>
         </div>
       </div>
     </div>
@@ -169,15 +190,19 @@
   <script src="app.js"></script>
   <script>
     let currentUser = null;
+    let adminRoleDirectory = [];
 
     async function loadProfile() {
       try {
         const res = await apiFetch("/users/me");
         currentUser = res.user;
-        document.getElementById("userBanner").textContent = `${currentUser.full_name} (${currentUser.username} | ${currentUser.role})`;
+        document.getElementById("userBanner").textContent = `${currentUser.full_name} — ${currentUser.role}`;
         document.getElementById("profFullName").value = currentUser.full_name || "";
         document.getElementById("profPhone").value = currentUser.phone || "";
         document.getElementById("profRole").value = currentUser.role || "";
+        document.getElementById("patientAppointmentPanel").hidden = currentUser.role !== "patient";
+        document.getElementById("clinicAppointmentsPanel").hidden = !["doctor", "admin"].includes(currentUser.role);
+        document.getElementById("adminPanel").hidden = currentUser.role !== "admin";
       } catch (err) {
         window.location.href = "index.html";
       }
@@ -190,12 +215,131 @@
       data.doctors.forEach((doc) => {
         const li = document.createElement("li");
         li.className = "list-group-item px-0";
-        li.textContent = `#${doc.id} ${doc.full_name} — ${doc.specialization || "General"} (${doc.email})`;
+        li.textContent = `#${doc.id} ${doc.full_name} — ${doc.specialization || "General"} — ${doc.email}`;
         ul.appendChild(li);
+      });
+      if (q === "" && currentUser?.role === "patient") {
+        const select = document.getElementById("apptDoctorId");
+        const previousId = select.value;
+        select.replaceChildren();
+        const placeholder = new Option("Choose a doctor", "");
+        placeholder.disabled = true;
+        select.add(placeholder);
+        data.doctors.forEach((doc) => {
+          select.add(new Option(`${doc.full_name} — ${doc.specialization || "General"}`, doc.id));
+        });
+        if (previousId && data.doctors.some((doc) => String(doc.id) === previousId)) {
+          select.value = previousId;
+        } else {
+          select.value = "";
+        }
+      }
+    }
+
+    async function loadAdminUsers() {
+      const data = await apiFetch("/admin/users");
+      adminRoleDirectory = data.users.filter((user) => user.id !== currentUser.id);
+      const select = document.getElementById("adminRoleUser");
+      select.replaceChildren();
+      adminRoleDirectory.forEach((user) => {
+        select.add(new Option(`${user.full_name} — ${user.username}`, user.id));
+      });
+      syncAdminRole();
+      return data.users;
+    }
+
+    function syncAdminRole() {
+      const user = adminRoleDirectory.find((item) => String(item.id) === document.getElementById("adminRoleUser").value);
+      if (user) document.getElementById("adminRoleValue").value = user.role;
+    }
+
+    function showAdminTable(title, columns, rows) {
+      const output = document.getElementById("adminOutput");
+      output.replaceChildren();
+      const heading = document.createElement("div");
+      heading.className = "fw-semibold mb-2";
+      heading.textContent = title;
+      output.appendChild(heading);
+      if (!rows.length) {
+        const empty = document.createElement("div");
+        empty.textContent = "No entries found.";
+        output.appendChild(empty);
+        return;
+      }
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "table-responsive";
+      const table = document.createElement("table");
+      table.className = "table table-sm table-striped align-middle mb-0";
+      const head = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      columns.forEach(([label]) => {
+        const cell = document.createElement("th");
+        cell.scope = "col";
+        cell.textContent = label;
+        headerRow.appendChild(cell);
+      });
+      head.appendChild(headerRow);
+      table.appendChild(head);
+      const body = document.createElement("tbody");
+      rows.forEach((item) => {
+        const row = document.createElement("tr");
+        columns.forEach(([, value]) => {
+          const cell = document.createElement("td");
+          cell.textContent = String(value(item) ?? "—");
+          row.appendChild(cell);
+        });
+        body.appendChild(row);
+      });
+      table.appendChild(body);
+      wrapper.appendChild(table);
+      output.appendChild(wrapper);
+    }
+
+    async function displayRecord(recordId) {
+      const data = await apiFetch(`/records/${recordId}`);
+      const record = data.record;
+      const output = document.getElementById("recordOutput");
+      output.classList.remove("text-muted");
+      output.replaceChildren();
+
+      const title = document.createElement("div");
+      title.className = "fw-semibold mb-2";
+      title.textContent = `Medical Record #${record.id}`;
+      output.appendChild(title);
+
+      const details = [
+        ["Patient", record.patient_name || `Patient #${record.patient_id}`],
+        ["Doctor", record.doctor_name || `Doctor #${record.doctor_id}`],
+        ["Appointment", `#${record.appointment_id}`],
+        ["Diagnosis", record.diagnosis],
+        ["Prescription", record.prescription],
+        ["Created", record.created_at],
+      ];
+      details.forEach(([label, value]) => {
+        const row = document.createElement("div");
+        row.className = "mb-1";
+        const name = document.createElement("strong");
+        name.textContent = `${label}: `;
+        row.append(name, document.createTextNode(String(value || "—")));
+        output.appendChild(row);
+      });
+
+      const linksDiv = document.getElementById("recordFilesLinks");
+      linksDiv.replaceChildren();
+      (record.files || []).forEach((file) => {
+        const link = document.createElement("a");
+        link.href = `${API_BASE}/files/${file.id}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "btn btn-outline-secondary btn-sm me-2 mb-1";
+        link.textContent = `Open File #${file.id}: ${file.original_filename}`;
+        linksDiv.appendChild(link);
       });
     }
 
     async function loadAppointments() {
+      if (!["doctor", "admin"].includes(currentUser?.role)) return;
       const data = await apiFetch("/appointments");
       const tbody = document.getElementById("apptsTbody");
       tbody.innerHTML = "";
@@ -207,10 +351,10 @@
         tdId.textContent = appt.id;
 
         const tdPatient = document.createElement("td");
-        tdPatient.textContent = `${appt.patient_name} (#${appt.patient_id})`;
+        tdPatient.textContent = `${appt.patient_name} #${appt.patient_id}`;
 
         const tdDoctor = document.createElement("td");
-        tdDoctor.textContent = `${appt.doctor_name} (#${appt.doctor_id})`;
+        tdDoctor.textContent = `${appt.doctor_name} #${appt.doctor_id}`;
 
         // [INTENTIONAL VULN #8]: Unsanitized innerHTML rendering of appointment symptoms (Stored XSS).
         const tdSymptoms = document.createElement("td");
@@ -278,7 +422,6 @@
         });
         document.getElementById("apptSymptoms").value = "";
         showAlert("dashAlert", "Appointment requested.", "success");
-        await loadAppointments();
       } catch (err) {
         showAlert("dashAlert", err.message, "danger");
       }
@@ -291,18 +434,7 @@
     document.getElementById("viewRecordBtn").addEventListener("click", async () => {
       try {
         const recId = document.getElementById("viewRecordId").value;
-        const data = await apiFetch(`/records/${recId}`);
-        document.getElementById("recordOutput").textContent = JSON.stringify(data.record, null, 2);
-        const linksDiv = document.getElementById("recordFilesLinks");
-        linksDiv.innerHTML = "";
-        (data.record.files || []).forEach((f) => {
-          const a = document.createElement("a");
-          a.href = `${API_BASE}/files/${f.id}`;
-          a.target = "_blank";
-          a.className = "btn btn-outline-secondary btn-sm me-2 mb-1";
-          a.textContent = `Open File #${f.id}: ${f.original_filename}`;
-          linksDiv.appendChild(a);
-        });
+        await displayRecord(recId);
       } catch (err) {
         showAlert("dashAlert", err.message, "danger");
       }
@@ -320,7 +452,8 @@
             internal_notes: document.getElementById("recNotes").value.trim() || null,
           }),
         });
-        document.getElementById("recordOutput").textContent = JSON.stringify(data.record, null, 2);
+        document.getElementById("viewRecordId").value = data.record.id;
+        await displayRecord(data.record.id);
         showAlert("dashAlert", `Medical record #${data.record.id} issued.`, "success");
         await loadAppointments();
       } catch (err) {
@@ -347,8 +480,33 @@
 
     document.getElementById("loadAdminUsersBtn").addEventListener("click", async () => {
       try {
-        const data = await apiFetch("/admin/users");
-        document.getElementById("adminOutput").textContent = JSON.stringify(data.users, null, 2);
+        const users = await loadAdminUsers();
+        showAdminTable("Users", [
+          ["ID", (user) => user.id],
+          ["Name", (user) => user.full_name],
+          ["Username", (user) => user.username],
+          ["Role", (user) => user.role],
+          ["Email", (user) => user.email],
+          ["Phone", (user) => user.phone],
+        ], users);
+      } catch (err) {
+        showAlert("dashAlert", err.message, "danger");
+      }
+    });
+
+    document.getElementById("adminRoleUser").addEventListener("change", syncAdminRole);
+
+    document.getElementById("changeRoleBtn").addEventListener("click", async () => {
+      const userId = document.getElementById("adminRoleUser").value;
+      const role = document.getElementById("adminRoleValue").value;
+      if (!userId) return;
+      try {
+        const data = await apiFetch(`/admin/users/${userId}/role`, {
+          method: "PATCH",
+          body: JSON.stringify({ role }),
+        });
+        await loadAdminUsers();
+        showAlert("dashAlert", `Role updated to ${data.user.role}.`, "success");
       } catch (err) {
         showAlert("dashAlert", err.message, "danger");
       }
@@ -357,7 +515,14 @@
     document.getElementById("loadAuditLogsBtn").addEventListener("click", async () => {
       try {
         const data = await apiFetch("/admin/audit-logs");
-        document.getElementById("adminOutput").textContent = JSON.stringify(data.audit_logs, null, 2);
+        showAdminTable("Audit Logs", [
+          ["Time", (log) => log.created_at],
+          ["User", (log) => log.username || `User #${log.user_id}`],
+          ["Action", (log) => log.action],
+          ["Target", (log) => [log.target_type, log.target_id].filter(Boolean).join(" #")],
+          ["Details", (log) => log.details],
+          ["IP Address", (log) => log.ip_address],
+        ], data.audit_logs);
       } catch (err) {
         showAlert("dashAlert", err.message, "danger");
       }
@@ -370,6 +535,9 @@
 
     (async function init() {
       await loadProfile();
+      if (currentUser?.role === "admin") {
+        loadAdminUsers().catch((e) => showAlert("dashAlert", e.message, "danger"));
+      }
       await Promise.all([loadDoctors(""), loadAppointments()]);
     })();
   </script>

@@ -1,7 +1,7 @@
-from flask import Blueprint, jsonify
+from flask import Blueprint, g, jsonify, request
 
 from auth import token_required
-from db import get_db_connection, serialize_rows
+from db import get_db_connection, log_audit, serialize_row, serialize_rows
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/api/admin")
 
@@ -29,6 +29,45 @@ def list_all_users():
         conn.close()
 
     return jsonify({"users": users}), 200
+
+
+@admin_bp.route("/users/<int:user_id>/role", methods=["PATCH"])
+@token_required
+def change_user_role(user_id):
+    """Change a user's role from the admin dashboard workflow."""
+    data = request.get_json(silent=True) or {}
+    role = data.get("role")
+    if role not in {"patient", "doctor", "admin"}:
+        return jsonify({"error": "role must be patient, doctor, or admin"}), 400
+
+    # The vulnerable build intentionally has no server-side admin role check.
+    # The dashboard only shows this control to admins; it is not an authorization boundary.
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+    try:
+        cursor.execute("SELECT id FROM users WHERE id = %s", (user_id,))
+        if not cursor.fetchone():
+            return jsonify({"error": "User not found"}), 404
+        cursor.execute("UPDATE users SET role = %s WHERE id = %s", (role, user_id))
+        conn.commit()
+        cursor.execute(
+            "SELECT id, username, email, full_name, role FROM users WHERE id = %s",
+            (user_id,),
+        )
+        user = serialize_row(cursor.fetchone())
+    finally:
+        cursor.close()
+        conn.close()
+
+    log_audit(
+        g.current_user["user_id"],
+        "USER_ROLE_CHANGED",
+        "user",
+        user_id,
+        request.remote_addr,
+        f"Changed role to {role}",
+    )
+    return jsonify({"message": "Role updated", "user": user}), 200
 
 
 @admin_bp.route("/audit-logs", methods=["GET"])
