@@ -1,0 +1,20 @@
+CY-351 | Phase 3 verification | 12 December 2026
+Baseline c805dbcd6dbf918826ab8618e2ccaabe49b6b7d6
+Synthetic seed users 5. Empty dedicated local database before schema and seed.
+Direct services on loopback, Linux x86_64. No Docker daemon.
+Nginx 1.26.3 on 3000 with local root and port substituted in frontend/nginx.conf
+Flask 3.1.0 on 5000, Python 3.12, PyJWT 2.10.1, mysql-connector-python 9.2.0
+MariaDB 11.8.9 on 33306. schema.sql, seed.sql, then phase3-migration.sql
+Chromium 156.0.8078.149, Playwright 1.62.0, separate browser contexts
+Browser cross-origin test uses a synthetic page served by Playwright at localhost port 8000.
+The connection to the Flask API and browser origin enforcement were real.
+
+PASS   11 tests recorded in unit.txt. These include mocked and static checks.
+PASS   25 HTTP groups in live.txt. A group can contain multiple assertions.
+PASS   3 counter checks in live.txt. limits-stdin.txt verifies the stdin invocation separately.
+PASS   7 browser checks in live.txt.
+PASS   JavaScript syntax for app.js, index.js and dashboard.js.
+PASS   docker compose config -q for default and combined MariaDB configuration.
+No MySQL 8 or Docker runtime pass claimed. The PowerShell wrapper was not executed.
+The isolated checks use synthetic data and defensive equivalents of the Phase 2 cases.
+Generated secrets, session values, local uploads and Phase 2 offensive scripts are excluded.

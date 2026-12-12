@@ -1,0 +1,41 @@
+Database 11.8.9-MariaDB-0+deb13u1 from Debian
+Seed users 5
+Local 3000 200
+Local 5000 200
+S-01   PASS   Hardened health endpoint and UI available
+F-06   PASS   Registration rejects role override and creates a patient
+F-01   PASS   Five logins with HttpOnly and SameSite=Strict. No token or hash in JSON
+F-01   PASS   Missing and invalid session both return 401
+F-06   PASS   Both privileged field updates fail with 400. Phone update works
+F-09   PASS   Trusted origin with absent or another session's CSRF token rejected with 403
+F-09   PASS   Missing and untrusted Origin return 403. Phone stays unchanged
+F-10   PASS   Denied GET and preflight have no CORS grant. Trusted preflight returns 204
+F-05   PASS   Patient and both doctors denied on all three admin routes with 403
+F-03   PASS   Second patient denied record and lab file. Filters reveal zero foreign visits
+F-04   PASS   Doctor B denied Doctor A record and file. Foreign visit list empty
+F-07   PASS   Three quoted or keyword terms return zero matches. Cardio returns one doctor
+F-04   PASS   Doctor B cannot advance or issue Doctor A visit. Patient cannot issue
+F-12   PASS   Patient jump 403. Skipped state, early record and direct issue each 409. Both valid steps 200
+F-12   PASS   Two simultaneous issuances yield one 201 and one 409
+F-06   PASS   Owner sees record without internal notes. Assigned doctor sees notes
+F-12   PASS   Issuance persisted the final state
+F-04   PASS   Only authorized staff can upload. Other doctor and patient both receive 403
+F-11   PASS   HTML, wrong media type, false PDF and path-like names rejected with 400. Oversize request 413
+F-11   PASS   Same-name PDFs stored separately. Path override 400. Owner downloads match original bytes
+F-03   PASS   Foreign patient denied new file 403. Owner can read it
+F-05   PASS   Both authorized administrative read events recorded
+F-05   PASS   Admin directory and audit log readable without password hashes
+F-05   PASS   Admin changes and restores synthetic role. Old session rejected with 401
+F-01   PASS   Logged-out session no longer accepted. Replay returns 401
+PASS 25 integration groups
+F-02 PASS   Synthetic counter 9 to 10 after one rejection. Next request 429 with Retry-After
+F-02 PASS   Account threshold alone returns 429 after IP window expiry
+F-02 PASS   Expired windows resume normal authentication checks
+Chromium 156.0.8078.149
+F-08 PASS   Persisted markup displayed literally on doctor dashboard, no child elements
+F-01 PASS   Session cookie present, HttpOnly and invisible to dashboard JavaScript
+CHAIN PASS  No markup interpretation or readable session. Doctor admin panel hidden
+F-09 PASS   Cross-origin update blocked and original profile value persisted
+F-10 PASS   Chromium blocked a separate origin from reading the authenticated response
+UI    PASS   Patient booking, doctor confirmation, completion, record, PDF and owner download
+UI    PASS   Doctor logout and authorized audit table. No uncaught page errors

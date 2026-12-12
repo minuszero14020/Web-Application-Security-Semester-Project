@@ -1,0 +1,7 @@
+Database 11.8.9-MariaDB-0+deb13u1 from Debian
+Seed users 5
+Local 3000 200
+Local 5000 200
+F-02 PASS   Synthetic counter 9 to 10 after one rejection. Next request 429 with Retry-After
+F-02 PASS   Account threshold alone returns 429 after IP window expiry
+F-02 PASS   Expired windows resume normal authentication checks
