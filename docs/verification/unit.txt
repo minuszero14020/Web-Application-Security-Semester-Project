@@ -1,0 +1,16 @@
+test_cookie_state_change_requires_origin (test_security.SecurityTests.test_cookie_state_change_requires_origin) ... ok
+test_cross_patient_record_denied (test_security.SecurityTests.test_cross_patient_record_denied) ... ok
+test_injection_sink_removed (test_security.SecurityTests.test_injection_sink_removed) ... ok
+test_own_record_hides_internal_notes (test_security.SecurityTests.test_own_record_hides_internal_notes) ... ok
+test_parameter_binding (test_security.SecurityTests.test_parameter_binding) ... ok
+test_patient_cannot_access_admin (test_security.SecurityTests.test_patient_cannot_access_admin) ... ok
+test_registration_rejects_privileged_fields (test_security.SecurityTests.test_registration_rejects_privileged_fields) ... ok
+test_reject_legacy_secret (test_security.SecurityTests.test_reject_legacy_secret) ... ok
+test_trusted_origin_allowed (test_security.SecurityTests.test_trusted_origin_allowed) ... ok
+test_untrusted_origin_blocked (test_security.SecurityTests.test_untrusted_origin_blocked) ... ok
+test_untrusted_origin_preflight (test_security.SecurityTests.test_untrusted_origin_preflight) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.075s
+
+OK

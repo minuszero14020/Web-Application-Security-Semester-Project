@@ -1,0 +1,9 @@
+services:
+  db:
+    image: mariadb:11.8
+    volumes:
+      - clinic_mariadb:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+volumes:
+  clinic_mariadb:

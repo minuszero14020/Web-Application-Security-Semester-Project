@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinic Portal — Sign In | CY-351</title>
+  <link href="vendor/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #f0f6ff 0%, #e4eefc 100%);
+      min-height: 100vh;
+    }
+    .brand-bar {
+      background: #0d2b4e;
+      color: #ffffff;
+    }
+    .card {
+      border: 0;
+      border-radius: 0.75rem;
+      box-shadow: 0 10px 28px rgba(13, 43, 78, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar brand-bar py-3 mb-4">
+    <div class="container">
+      <span class="navbar-brand mb-0 h4 text-white">Clinic Appointment &amp; Lab Records Portal</span>
+      <span class="badge bg-warning text-dark">Clinic Portal</span>
+    </div>
+  </nav>
+
+  <div class="container pb-5">
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-5">
+        <div class="card p-4">
+          <ul class="nav nav-pills nav-fill mb-3" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#loginPane" type="button">Sign In</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#registerPane" type="button">Register Patient</button>
+            </li>
+          </ul>
+
+          <div id="authAlert"></div>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="loginPane">
+              <form id="loginForm">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Username or Email</label>
+                  <input type="text" class="form-control" id="loginUser" placeholder="Username or email" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Password</label>
+                  <input type="password" class="form-control" id="loginPass" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login with Cookie Session</button>
+              </form>
+            </div>
+
+            <div class="tab-pane fade" id="registerPane">
+              <form id="registerForm">
+                <div class="mb-2">
+                  <label class="form-label fw-semibold">Full Name</label>
+                  <input type="text" class="form-control" id="regName" placeholder="Hina Tariq" required />
+                </div>
+                <div class="mb-2">
+                  <label class="form-label fw-semibold">Username</label>
+                  <input type="text" class="form-control" id="regUser" placeholder="patient_3" required />
+                </div>
+                <div class="mb-2">
+                  <label class="form-label fw-semibold">Email</label>
+                  <input type="email" class="form-control" id="regEmail" placeholder="patient3@clinic.local" required />
+                </div>
+                <div class="mb-2">
+                  <label class="form-label fw-semibold">Phone</label>
+                  <input type="text" class="form-control" id="regPhone" placeholder="+92-300-5550299" />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Password</label>
+                  <input type="password" class="form-control" id="regPass" required />
+                </div>
+                <button type="submit" class="btn btn-success w-100">Create Patient Account</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
+
